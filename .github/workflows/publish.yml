@@ -13,7 +13,6 @@ jobs:
   pypi:
     if: inputs.target == 'pypi'
     runs-on: ubuntu-latest
-    environment: pypi
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -28,6 +27,7 @@ jobs:
       - uses: ruby/setup-ruby@v1
         with: {ruby-version: '3.3'}
       - uses: rubygems/configure-rubygems-credentials@v1.0.0
+        with: {owner: '258261'}
       - run: gem build aint_scenario_practice_engine.gemspec && gem push aint_scenario_practice_engine-0.1.0.gem
   crates:
     if: inputs.target == 'crates'
