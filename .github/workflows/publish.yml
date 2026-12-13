@@ -43,8 +43,11 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-dotnet@v4
         with: {dotnet-version: '8.0.x'}
+      - id: nuget-login
+        uses: NuGet/login@v1
+        with: {user: docjawwad}
       - run: dotnet pack AintScenarioPracticeEngine.csproj -c Release -o out && dotnet nuget push out/*.nupkg --api-key "$NUGET_API_KEY" --source https://api.nuget.org/v3/index.json
-        env: {NUGET_API_KEY: '${{ secrets.NUGET_API_KEY }}'}
+        env: {NUGET_API_KEY: '${{ steps.nuget-login.outputs.NUGET_API_KEY }}'}
   pub:
     if: inputs.target == 'pub'
     runs-on: ubuntu-latest
